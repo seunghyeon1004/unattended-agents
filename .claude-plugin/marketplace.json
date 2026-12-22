@@ -1,0 +1,13 @@
+{
+  "name": "unattended-agents",
+  "description": "Checks for coding agents that run with nobody watching",
+  "owner": {
+    "name": "seunghyeon"
+  },
+  "plugins": [
+    {
+      "name": "unattended-agents",
+      "source": "./"
+    }
+  ]
+}

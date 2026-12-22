@@ -1,0 +1,3 @@
+{
+  "launchctl list": "PID\tStatus\tLabel\n-\t127\tcom.example.daily\n"
+}

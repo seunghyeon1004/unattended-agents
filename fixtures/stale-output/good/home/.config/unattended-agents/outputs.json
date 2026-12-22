@@ -1,0 +1,7 @@
+[
+  {
+    "name": "daily report",
+    "glob": "reports/*.md",
+    "max_age_hours": 876000
+  }
+]

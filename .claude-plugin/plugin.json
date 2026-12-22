@@ -1,0 +1,9 @@
+{
+  "name": "unattended-agents",
+  "version": "0.1.0",
+  "description": "Find the reasons an unattended Claude Code or Codex job stops without telling anyone",
+  "author": { "name": "seunghyeon", "url": "https://github.com/seunghyeon1004" },
+  "repository": "https://github.com/seunghyeon1004/unattended-agents",
+  "license": "MIT",
+  "keywords": ["launchd", "cron", "pm2", "headless", "automation"]
+}

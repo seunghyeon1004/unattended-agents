@@ -1,0 +1,21 @@
+[project]
+name = "unattended-agents"
+version = "0.1.0"
+description = "Find the reasons an unattended Claude Code or Codex job stops without telling anyone"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "seunghyeon" }]
+keywords = ["claude-code", "codex", "launchd", "cron", "pm2", "automation"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/seunghyeon1004/unattended-agents"
+
+[project.scripts]
+unattended-doctor = "unattended_agents.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14"]
+build-backend = "uv_build"

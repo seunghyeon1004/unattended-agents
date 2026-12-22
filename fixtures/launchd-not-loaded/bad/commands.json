@@ -1,0 +1,3 @@
+{
+  "launchctl list": "PID\tStatus\tLabel\n301\t0\tcom.apple.something\n"
+}

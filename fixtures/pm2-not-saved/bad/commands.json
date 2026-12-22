@@ -1,0 +1,3 @@
+{
+  "pm2 jlist": "[{\"name\": \"writer\", \"pm2_env\": {\"status\": \"online\"}}, {\"name\": \"router\", \"pm2_env\": {\"status\": \"online\"}}]"
+}

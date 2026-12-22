@@ -1,0 +1,3 @@
+{
+  "crontab -l": "# nightly, 100% safe\n0 3 * * * cd /srv/notes && git commit -am \"backup $(date +\\%F)\"\n"
+}
