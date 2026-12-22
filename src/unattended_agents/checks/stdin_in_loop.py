@@ -1,10 +1,16 @@
-"""Inside `while read`, a command that reads stdin eats the rest of the list. The loop ends after one item, with exit 0."""
+"""Inside `while read`, an agent takes the loop's list as its own input.
+
+Measured on macOS with codex-cli 0.179.0 and Claude Code 2.1.354, three items in the list:
+codex exec, and claude -p when the list comes from a pipe, eat the rest: one item is done and
+the exit code is 0. With `done < file`, claude -p leaves the loop alone but is given the whole
+list on every call.
+"""
 
 import re
 
 from ..core import Finding, shell_commands
 
-TITLE = "loops over a list reach the end of the list"
+TITLE = "commands inside a loop leave the loop's list alone"
 FIX = "add < /dev/null to the command inside the loop (or ssh -n, ffmpeg -nostdin)."
 SOURCE = "https://mywiki.wooledge.org/BashFAQ/089"
 

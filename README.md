@@ -13,12 +13,12 @@ uvx --from git+https://github.com/seunghyeon1004/unattended-agents unattended-do
 ```text
 Looked at 4 launchd, 2 cron, 3 pm2 jobs.
 
-FAIL  stdin-in-loop: loops over a list reach the end of the list
+...
+ok    pm2-not-saved: pm2 will bring every app back after a reboot
+FAIL  stdin-in-loop: commands inside a loop leave the loop's list alone
         /Users/me/bots/write.sh:9: codex reads the list that the loop is reading (job com.example.write)
       fix: add < /dev/null to the command inside the loop (or ssh -n, ffmpeg -nostdin).
       why: https://mywiki.wooledge.org/BashFAQ/089
-ok    pm2-not-saved: pm2 will bring every app back after a reboot
-...
 ```
 
 The exit code is 1 if anything failed, so you can schedule the doctor too. `--json` gives the same result to a program. `--only <id>` runs one check.
@@ -28,7 +28,7 @@ The exit code is 1 if anything failed, so you can schedule the doctor too. `--js
 | Check | What goes wrong |
 | --- | --- |
 | `stale-output` | The process is up and has produced nothing for days. |
-| `stdin-in-loop` | `claude -p` or `codex exec` inside `while read` swallows the rest of the list. One item is done, exit 0. |
+| `stdin-in-loop` | `codex exec` inside `while read` swallows the rest of the list: one item is done, exit 0. `claude -p` does the same when the list is piped in. With `done < file` it is given the whole list on every call. |
 | `no-timeout` | One call hangs. launchd skips every later start while that run is still going. |
 | `scheduler-path` | launchd and cron do not read your shell profile, so `claude` is "command not found". |
 | `claude-is-error` | Sign-in fails, and the JSON still says `subtype: "success"`. Only `is_error` tells you. |
@@ -38,7 +38,7 @@ The exit code is 1 if anything failed, so you can schedule the doctor too. `--js
 | `launchd-last-exit` | The last run failed. launchd knows and tells nobody. |
 | `pm2-not-saved` | The app is running and is missing from `pm2 save`, so the next reboot loses it. |
 
-It reads scripts as text, so it can miss a problem or flag something you did on purpose. It follows a job to its script and to the scripts that one names, and no further. systemd is not covered yet.
+It reads scripts as text, so it can miss a problem or flag something you did on purpose. It follows a job to its script and, if that is a shell script, to the scripts it names. It goes no further. systemd is not covered yet.
 
 ## Watch outputs, not processes
 
